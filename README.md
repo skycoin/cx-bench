@@ -201,7 +201,8 @@ For each form and benchmark:
 7. One run with `-time=us`, the self timing cross check.
 
 Every run records the one minute load average when it starts. Runs are
-sequential, never in parallel.
+sequential, never in parallel. A run that takes longer than `-timeout`
+(30 minutes by default) is ended and recorded as failed.
 
 ## Reading the results
 
@@ -227,6 +228,13 @@ The first results are in
 forms with the size and the zero read from the command line is in
 [results/2026-11-27-cx-count](results/2026-11-27-cx-count/results.md), with
 its [notes.md](results/2026-11-27-cx-count/notes.md).
+
+The latest results, 2026-11-28, are skycoin-cx 5a06258e on an Intel Core
+i7-3770S with clang 23.1.4, Go 1.27.3, TinyGo 0.45.0-dev (LLVM 23.1.5) and
+node 26.12.1: native in [results/2026-11-28](results/2026-11-28/results.md)
+and wasm in [results/2026-11-28-wasm](results/2026-11-28-wasm/results.md),
+each with a notes.md. They ran at a shorter target time than 2026-11-27,
+and cx-vm and cx-image are about two times slower since skycoin-cx #614.
 
 ## CI
 

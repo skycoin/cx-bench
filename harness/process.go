@@ -95,6 +95,9 @@ func processRun(argv, env []string, stdin string, timeout time.Duration) (marks 
 	return marks, total, out.String(), text.String(), err
 }
 
+// runTimeout ends a benchmark run that takes longer, measure -timeout sets it.
+var runTimeout = 30 * time.Minute
+
 // oneShot runs a benchmark once and checks the hash and pass line.
 func oneShot(f form, layout, bench string, size int, want func(string, int) string, extra ...string) run {
 	r := run{Kind: "run", Form: f.label(), Bench: bench, Layout: layout, Size: size}
@@ -105,7 +108,7 @@ func oneShot(f form, layout, bench string, size int, want func(string, int) stri
 	}
 	argv = append(argv, extra...)
 	r.LoadAvg = loadAverage()
-	marks, total, stdout, stderr, err := processRun(argv, f.environment(layout), "", 30*time.Minute)
+	marks, total, stdout, stderr, err := processRun(argv, f.environment(layout), "", runTimeout)
 	r.TotalNs, r.MarksNs = total.Nanoseconds(), marks
 	lines := strings.Split(strings.TrimRight(stdout, "\n"), "\n")
 	if len(lines) >= 1 {
@@ -182,7 +185,7 @@ func serverRun(f form, bench string, size, repeats int) run {
 	}
 	input.WriteString("0\n")
 	r.LoadAvg = loadAverage()
-	marks, total, stdout, stderr, err := processRun(argv, f.environment(""), input.String(), 30*time.Minute)
+	marks, total, stdout, stderr, err := processRun(argv, f.environment(""), input.String(), runTimeout)
 	r.TotalNs, r.MarksNs = total.Nanoseconds(), marks
 	r.Pass = err == nil
 	for _, line := range strings.Split(strings.TrimSpace(stdout), "\n") {

@@ -34,8 +34,10 @@ func measureCommand(root string, args []string) error {
 	startupX := flags.Int("startup", 100, "shortest run in multiples of the empty program")
 	maximum := flags.Duration("max", 10*time.Second, "longest target run, for forms whose start up is long")
 	skip := flags.String("skip", "", "form labels to leave out, comma separated, lua/5.4 for example")
+	timeout := flags.Duration("timeout", runTimeout, "longest single run before it is ended as failed")
 	benchList := flags.String("benches", strings.Join(benchRows, ","), "benchmarks, comma separated")
 	flags.Parse(args)
+	runTimeout = *timeout
 	if *out == "" {
 		*out = filepath.Join(root, "results", time.Now().UTC().Format("2006-01-02"))
 	}
