@@ -9,7 +9,8 @@ import (
 	"os"
 
 	"golang.org/x/image/font"
-	"golang.org/x/image/font/basicfont"
+	"golang.org/x/image/font/gofont/goregular"
+	"golang.org/x/image/font/opentype"
 	"golang.org/x/image/math/fixed"
 )
 
@@ -31,13 +32,45 @@ var (
 	chartSeriesKey = [4]string{"best CX", "best Lua", "best Go", "C"}
 )
 
+// Chart text sizes in pixels. The chart is read on phones, where the
+// 1000 px image is scaled down, so no text is smaller than 16 px.
+const (
+	chartFontSize      = 20
+	chartSmallFontSize = 16
+)
+
+// chartFaces holds the regular and small text faces of the chart.
+type chartFaces struct {
+	regular, small font.Face
+}
+
+func chartFacesNew() (chartFaces, error) {
+	parsed, err := opentype.Parse(goregular.TTF)
+	if err != nil {
+		return chartFaces{}, err
+	}
+	regular, err := opentype.NewFace(parsed, &opentype.FaceOptions{Size: chartFontSize, DPI: 72, Hinting: font.HintingFull})
+	if err != nil {
+		return chartFaces{}, err
+	}
+	small, err := opentype.NewFace(parsed, &opentype.FaceOptions{Size: chartSmallFontSize, DPI: 72, Hinting: font.HintingFull})
+	if err != nil {
+		return chartFaces{}, err
+	}
+	return chartFaces{regular: regular, small: small}, nil
+}
+
 // chartWrite draws a dot plot: a row per benchmark, the time per round of
 // each language over C on a log scale.
 func chartWrite(path string, rows []chartRow, title string) error {
+	faces, err := chartFacesNew()
+	if err != nil {
+		return err
+	}
 	const (
-		width, rowHeight, top, left, right = 1000, 34, 92, 150, 40
+		width, rowHeight, top, left, right = 1000, 48, 112, 190, 40
 	)
-	height := top + rowHeight*len(rows) + 60
+	height := top + rowHeight*len(rows) + 104
 	img := image.NewRGBA(image.Rect(0, 0, width, height))
 	fill(img, img.Bounds(), chartSurface)
 	low, high := 1.0, 1.0
@@ -56,15 +89,16 @@ func chartWrite(path string, rows []chartRow, title string) error {
 	x := func(ratio float64) int {
 		return left + int((math.Log2(ratio)-lowExp)/(highExp-lowExp)*plotWidth)
 	}
-	text(img, 20, 28, title+": time per round relative to C, log2 scale (lower is faster)", chartText)
+	text(img, faces.regular, 20, 32, title+": time per round relative to C", chartText)
+	text(img, faces.small, 20, 56, "log2 scale, lower is faster", chartMuted)
 	legendX := 20
 	for i, key := range chartSeriesKey {
-		dot(img, legendX+6, 52, 5, chartSeries[i])
-		text(img, legendX+16, 56, key, chartText)
-		legendX += 30 + 8*len(key)
+		dot(img, legendX+7, 82, 7, chartSeries[i])
+		text(img, faces.regular, legendX+20, 89, key, chartText)
+		legendX += 44 + textWidth(faces.regular, key)
 	}
 	bottom := top + rowHeight*len(rows)
-	labelStep := math.Ceil((highExp - lowExp + 1) / 16)
+	labelStep := math.Ceil((highExp - lowExp + 1) / 10)
 	for e := lowExp; e <= highExp; e++ {
 		ratio := math.Pow(2, e)
 		gx := x(ratio)
@@ -72,27 +106,28 @@ func chartWrite(path string, rows []chartRow, title string) error {
 		if math.Mod(e-lowExp, labelStep) == 0 || e == 0 {
 			shade = color.RGBA{0xc8, 0xc7, 0xc2, 0xff}
 			label := fmt.Sprintf("%gx", ratio)
-			text(img, gx-4*len(label), bottom+18, label, chartMuted)
+			text(img, faces.small, gx-textWidth(faces.small, label)/2, bottom+24, label, chartMuted)
 		}
 		fill(img, image.Rect(gx, top-6, gx+1, bottom), shade)
 	}
 	for i, row := range rows {
 		cy := top + rowHeight*i + rowHeight/2
 		if row.notRun != "" {
-			text(img, 20, cy, row.bench, chartText)
-			text(img, 20, cy+13, row.notRun+" not run", chartMuted)
+			text(img, faces.regular, 20, cy-2, row.bench, chartText)
+			text(img, faces.small, 20, cy+16, row.notRun+" not run", chartMuted)
 		} else {
-			text(img, 20, cy+4, row.bench, chartText)
+			text(img, faces.regular, 20, cy+7, row.bench, chartText)
 		}
 		fill(img, image.Rect(left, cy, width-right, cy+1), chartGrid)
 		for s := 3; s >= 0; s-- {
 			if row.ratios[s] > 0 {
-				dot(img, x(row.ratios[s]), cy, 7, chartSurface)
-				dot(img, x(row.ratios[s]), cy, 5, chartSeries[s])
+				dot(img, x(row.ratios[s]), cy, 9, chartSurface)
+				dot(img, x(row.ratios[s]), cy, 7, chartSeries[s])
 			}
 		}
 	}
-	text(img, left, bottom+40, "Each dot is the fastest form of that language for the benchmark, see results.md for the forms and the noise.", chartMuted)
+	text(img, faces.small, 20, bottom+60, "Each dot is the fastest form of that language for the benchmark.", chartMuted)
+	text(img, faces.small, 20, bottom+82, "See results.md for the forms and the noise.", chartMuted)
 	file, err := os.Create(path)
 	if err != nil {
 		return err
@@ -120,7 +155,11 @@ func dot(img *image.RGBA, cx, cy, radius int, c color.RGBA) {
 	}
 }
 
-func text(img *image.RGBA, x, y int, s string, c color.RGBA) {
-	drawer := font.Drawer{Dst: img, Src: image.NewUniform(c), Face: basicfont.Face7x13, Dot: fixed.P(x, y)}
+func text(img *image.RGBA, face font.Face, x, y int, s string, c color.RGBA) {
+	drawer := font.Drawer{Dst: img, Src: image.NewUniform(c), Face: face, Dot: fixed.P(x, y)}
 	drawer.DrawString(s)
+}
+
+func textWidth(face font.Face, s string) int {
+	return font.MeasureString(face, s).Round()
 }
