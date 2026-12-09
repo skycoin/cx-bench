@@ -1,5 +1,7 @@
 # Notes on the CX count rerun
 
+Superseded by [2026-12-08](../2026-12-08/notes.md). These numbers are kept as a dated record.
+
 Only the count benchmark of the five CX forms was measured again, after the
 CX programs started to read the size and the zero from the command line
 (skycoin-cx#611). `raw.jsonl` holds those runs and, for the reference and

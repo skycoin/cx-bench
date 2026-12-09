@@ -1,5 +1,7 @@
 # cx-bench wasm results under node, 2026-11-27
 
+Superseded by [2026-12-08](../2026-12-08/notes.md). These numbers are kept as a dated record.
+
 Machine: the x86-64 desktop of the native results (8 logical CPUs, 16 GB RAM, Linux 7.2, the desktop session running beside). Node 26.12.1, as it ships (default) and with --no-liftoff (turbofan). Three timed runs per benchmark, not five, and runs capped at 10 s, see Notes. Tools: clang 23.1.4, Go 1.27.3, TinyGo 0.44.0-dev, Lua 5.4.9, skycoin-cx 01deb81af6fc.
 
 Harness: linux/amd64, 8 logical CPUs, started 2026-11-27T09:39:42Z.

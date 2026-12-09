@@ -1,5 +1,7 @@
 # cx-bench: CX count with the size and zero as arguments
 
+Superseded by [2026-12-08](../2026-12-08/notes.md). These numbers are kept as a dated record.
+
 linux/amd64, 8 logical CPUs, cx at skycoin-cx 322c0376. The c and c-wasm rows are copied from results/2026-11-27 and results/2026-11-27-wasm.
 
 Harness: linux/amd64, 8 logical CPUs, started 2026-11-27T19:51:45-06:00.
