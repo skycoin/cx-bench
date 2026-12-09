@@ -1,5 +1,7 @@
 # cx-bench native results, 2026-11-28
 
+Superseded by [2026-12-08](../2026-12-08/notes.md). These numbers are kept as a dated record.
+
 Machine: Intel Core i7-3770S, 8 logical CPUs, 16 GB RAM, Linux 7.2, with a desktop session and other builds beside the benchmarks (the load average of each run is in the tables). Tools: clang 23.1.4, Go 1.27.3, TinyGo 0.45.0-dev (LLVM 23.1.5), Lua 5.4.9 and 5.5.1, LuaJIT 2.1.1792588164, gopher-lua 1.1.2, Python 3.14.8, node 26.12.1, skycoin-cx 5a06258e.
 
 Harness: linux/amd64, 8 logical CPUs, started 2026-11-28T16:50:14Z.

@@ -1,5 +1,7 @@
 # Notes on the 2026-11-27 wasm results
 
+Superseded by [2026-12-08](../2026-12-08/notes.md). These numbers are kept as a dated record.
+
 Every wasm form under node 26.12.1 on the machine of the native results,
 in two variants: `default`, node as it ships (Liftoff first, TurboFan
 later), and `turbofan`, `--no-liftoff`. Three timed runs per benchmark,
