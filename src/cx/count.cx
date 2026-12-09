@@ -8,7 +8,8 @@ import "sys/os"
 var benchSize i32
 
 // benchZero is 0, the second argument, which no compiler sees at build time,
-// so none precomputes a round, see README.md.
+// so none precomputes a round. It is read once per round, as in every form,
+// see README.md.
 var benchZero i32
 
 func fnv(h ui64, v ui64) (out ui64) {
@@ -22,10 +23,12 @@ func run(size i32) (h ui64, ok bool) {
 	var sum i64
 	var i i32
 	var round i32
+	var zero i32
 	for round = 0; round < size; round++ {
+		zero = benchZero
 		sum = 0L
 		for i = 0; i < 1000000; i++ {
-			sum = sum + i32.i64(i+benchZero)
+			sum = sum + i32.i64(i+zero)
 		}
 		h = fnv(h, i64.ui64(sum))
 		ok = ok && sum == 499999500000L

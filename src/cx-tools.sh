@@ -19,10 +19,14 @@ rev=$(git -C "$CX_SRC" rev-parse HEAD)
 mkdir -p "$T"
 echo "$rev" >"$T/rev.txt"
 stamp() { [[ -f $T/$1/rev.txt && $(cat "$T/$1/rev.txt") == "$rev" ]]; }
+# cxmain is the package of the cx command, t12-cx-command-main since
+# skycoin-cx #728 and t11-cx-command-cx before it.
+cxmain=t11-cx-command-cx
+[[ -d $CX_SRC/t12-cx-command-main ]] && cxmain=t12-cx-command-main
 build() {
 	local dir=$1 src=$2
 	mkdir -p "$T/$dir"
-	(cd "$src" && go build -o "$T/$dir/cx" ./t11-cx-command-cx && go build -tags=cxcore -o "$T/$dir/cx-core-image" ./t4-cx-command-image)
+	(cd "$src" && go build -o "$T/$dir/cx" ./$cxmain && go build -tags=cxcore -o "$T/$dir/cx-core-image" ./t4-cx-command-image)
 	echo "$rev" >"$T/$dir/rev.txt"
 }
 if [[ " $want " == *" a "* ]] && ! stamp a; then
@@ -32,7 +36,7 @@ if [[ " $want " == *" b "* ]] && ! stamp b; then
 	rm -rf "$T/src-b" && mkdir -p "$T/src-b"
 	git -C "$CX_SRC" archive HEAD | tar -x -C "$T/src-b"
 	cp "$ROOT/src/layout/cx-vm-pad.go.txt" "$T/src-b/t3-cx-runtime-vm/aaa_layoutpad.go"
-	for d in t11-cx-command-cx t4-cx-command-image; do
+	for d in $cxmain t4-cx-command-image; do
 		cp "$ROOT/src/layout/cx-main-pad.go.txt" "$T/src-b/$d/zz_layoutpad.go"
 	done
 	build b "$T/src-b"
@@ -40,6 +44,6 @@ if [[ " $want " == *" b "* ]] && ! stamp b; then
 fi
 if [[ " $want " == *" wasm "* ]] && ! stamp wasm; then
 	mkdir -p "$T/wasm"
-	(cd "$CX_SRC" && GOOS=js GOARCH=wasm go build -o "$T/wasm/cx.wasm" ./t11-cx-command-cx)
+	(cd "$CX_SRC" && GOOS=js GOARCH=wasm go build -o "$T/wasm/cx.wasm" ./$cxmain)
 	echo "$rev" >"$T/wasm/rev.txt"
 fi

@@ -1,0 +1,40 @@
+set c start 2026-12-08T04:16:37Z load 1.01 1.28 0.87
+set tinygo end skipped, measured with tinygo 0.45.0 by mf-job2.sh
+set tinygo-wasm end skipped, measured with tinygo 0.45.0 by mf-job2.sh
+set c-wasm end skipped, measured with tinygo 0.45.0 by mf-job2.sh
+set lua-wasm end skipped, measured with tinygo 0.45.0 by mf-job2.sh
+set cx-llvm-wasm end skipped, measured with tinygo 0.45.0 by mf-job2.sh
+set c end 2026-12-08T04:25:13Z rc 0 load 1.08 1.09 0.97
+set go start 2026-12-08T04:25:13Z load 1.08 1.09 0.97
+set go end 2026-12-08T04:33:22Z rc 0 load 1.00 1.01 1.00
+set lua start 2026-12-08T04:33:22Z load 1.00 1.01 1.00
+set lua end 2026-12-08T04:44:22Z rc 0 load 1.00 1.01 1.00
+set luajit start 2026-12-08T04:44:22Z load 1.00 1.01 1.00
+set luajit end 2026-12-08T04:49:47Z rc 0 load 0.98 1.00 1.00
+set gopher-lua start 2026-12-08T04:49:47Z load 0.98 1.00 1.00
+set gopher-lua end 2026-12-08T04:59:48Z rc 0 load 1.04 1.04 1.00
+set python start 2026-12-08T04:59:48Z load 1.04 1.04 1.00
+set python end 2026-12-08T05:05:37Z rc 0 load 1.04 1.06 1.01
+set cx-vm start 2026-12-08T05:05:37Z load 1.04 1.06 1.01
+set cx-vm end 2026-12-08T05:10:51Z rc 0 load 1.07 1.03 1.00
+set cx-image start 2026-12-08T05:10:51Z load 1.07 1.03 1.00
+set cx-image end 2026-12-08T05:15:58Z rc 0 load 1.02 1.02 1.00
+set cx-llvm start 2026-12-08T05:15:58Z load 1.02 1.02 1.00
+set cx-llvm end 2026-12-08T05:21:33Z rc 0 load 1.04 1.01 1.00
+set go-wasm start 2026-12-08T05:21:33Z load 1.04 1.01 1.00
+set go-wasm end 2026-12-08T06:16:10Z rc 0 load 1.01 1.01 1.00
+set cx-wasm start 2026-12-08T06:16:10Z load 1.01 1.01 1.00
+set cx-wasm cut by power loss, 247 partial runs removed (backup raw.before-cxwasm-restart.jsonl) 2026-12-08T20:22:58Z
+set cx-wasm start 2026-12-08T20:22:58Z load 0.01 0.02 0.00
+set cx-wasm end 2026-12-08T21:11:28Z rc 0 load 1.09 1.05 1.01
+tinygo.tar.gz: OK
+set2 tinygo start 2026-12-08T21:15:18Z load 1.31 1.16 1.05 tinygo 0.45.0
+set2 tinygo end 2026-12-08T21:23:36Z rc 0 load 1.04 1.03 1.01
+set2 tinygo-wasm start 2026-12-08T21:23:36Z load 1.04 1.03 1.01 tinygo 0.45.0
+set2 tinygo-wasm end 2026-12-08T22:08:36Z rc 0 load 1.00 1.00 1.00
+set2 c-wasm start 2026-12-08T22:08:36Z load 1.00 1.00 1.00 tinygo 0.45.0
+set2 c-wasm end 2026-12-08T22:52:18Z rc 0 load 1.34 1.15 1.05
+set2 lua-wasm start 2026-12-08T22:52:18Z load 1.34 1.15 1.05 tinygo 0.45.0
+set2 lua-wasm end 2026-12-08T23:41:50Z rc 0 load 1.00 1.00 1.00
+set2 cx-llvm-wasm start 2026-12-08T23:41:50Z load 1.00 1.00 1.00 tinygo 0.45.0
+set2 cx-llvm-wasm end 2026-12-09T00:07:04Z rc 0 load 1.00 1.00 1.00
